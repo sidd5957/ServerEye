@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ServerEye | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- ============================= -->
+    <!-- SIDEBAR -->
+    <!-- ============================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}"
+                 alt="ServerEye Logo">
+
+            <div>
+                <h1>ServerEye</h1>
+                <p>Server Monitoring</p>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/dashboard" class="active">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/cpu">
+                <span>⚡</span>
+                CPU
+            </a>
+
+            <a href="/memory">
+                <span>🧠</span>
+                Memory
+            </a>
+
+            <a href="/disk">
+                <span>💾</span>
+                Disk
+            </a>
+
+            <a href="/network">
+                <span>🌐</span>
+                Network
+            </a>
+            
+            <a href="/alerts">
+    🚨 Alerts
+</a>
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ============================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ============================= -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>Server Monitoring Dashboard</h2>
+
+                <p>
+                    Real-time system performance
+                </p>
+
+            </div>
+
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ============================= -->
+        <!-- SUMMARY CARDS -->
+        <!-- ============================= -->
+
+        <section class="cards">
+
+
+            <!-- CPU -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>CPU USAGE</p>
+
+                        <h3>{{ cpu_usage }}%</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        ⚡
+                    </div>
+
+                </div>
+
+                <div class="progress">
+
+    <div class="progress-bar"
+         data-width="{{ cpu_usage }}">
+    </div>
+
+</div>
+
+                <span class="card-status">
+                    Processor Usage
+                </span>
+
+            </div>
+
+
+
+            <!-- MEMORY -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>MEMORY USAGE</p>
+
+                        <h3>{{ memory_usage }}%</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        🧠
+                    </div>
+
+                </div>
+
+                <div class="progress">
+
+    <div class="progress-bar"
+         data-width="{{ memory_usage }}">
+    </div>
+
+</div>
+
+                <span class="card-status">
+                    RAM Usage
+                </span>
+
+            </div>
+
+
+
+<!-- DISK -->
+
+<div class="card">
+
+    <div class="card-top">
+
+        <div>
+            <p>DISK USAGE</p>
+
+            <h3>{{ disk_usage }}%</h3>
+        </div>
+
+        <div class="card-icon">
+            💾
+        </div>
+
+    </div>
+
+    <div class="progress">
+
+        <div class="progress-bar"
+             data-width="{{ disk_usage }}">
+        </div>
+
+    </div>
+    <span class="card-status">
+                    Storage Usage
+                </span>
+</div>
+
+
+
+            <!-- UPTIME -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>SYSTEM UPTIME</p>
+
+                        <h3>{{ uptime }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        ⏱
+                    </div>
+
+                </div>
+
+                <span class="card-status online">
+                    ● System Running
+                </span>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- SYSTEM INFORMATION -->
+        <!-- ============================= -->
+
+        <section class="section-title">
+
+            <h2>System Information</h2>
+
+            <span>Live server statistics</span>
+
+        </section>
+
+
+
+        <section class="information-grid">
+
+
+            <!-- MEMORY INFORMATION -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Memory Information</h3>
+
+                    <span>RAM</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Total Memory</span>
+
+                    <strong>
+                        {{ total_memory }} GB
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Used Memory</span>
+
+                    <strong>
+                        {{ used_memory }} GB
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Available Memory</span>
+
+                    <strong>
+                        {{ available_memory }} GB
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+<!-- DISK INFORMATION -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>Disk Information</h3>
+         <span>Disk</span>
+    </div>
+
+    <div class="info-row">
+
+        <span>Total Disk</span>
+
+        <strong>
+            {{ total_disk }} GB
+        </strong>
+
+    </div>
+
+    <div class="info-row">
+
+        <span>Used Disk</span>
+
+        <strong>
+            {{ used_disk }} GB
+        </strong>
+
+    </div>
+
+    <div class="info-row">
+
+        <span>Free Disk</span>
+
+        <strong>
+            {{ free_disk }} GB
+        </strong>
+
+    </div>
+
+</div>
+
+
+
+            <!-- NETWORK -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Network Activity</h3>
+
+                    <span>Network</span>
+
+                </div>
+
+
+                <div class="network-box">
+
+                    <div>
+
+                        <span>Data Sent</span>
+
+                        <strong>
+                            {{ bytes_sent }} MB
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>Data Received</span>
+
+                        <strong>
+                            {{ bytes_received }} MB
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+       <!-- SERVER HEALTH -->
+
+<div class="card">
+
+    <div class="card-top">
+
+        <div>
+
+            <p>SERVER HEALTH</p>
+
+            <h3>{{ health_score }}/100</h3>
+
+        </div>
+
+        <div class="card-icon">
+            ❤️
+        </div>
+
+    </div>
+
+
+    <div class="health-status">
+
+        {% if server_health == "Healthy" %}
+
+    <span class="healthy">
+        ● Healthy
+    </span>
+
+{% elif server_health == "Warning" %}
+
+    <span class="warning">
+        ● Warning
+    </span>
+
+{% else %}
+
+    <span class="critical">
+        ● Critical
+    </span>
+
+{% endif %}
+
+    </div>
+
+
+    <span class="card-status">
+        Overall server condition
+    </span>
+
+</div>
+
+        <!-- ============================= -->
+        <!-- MONITORING AREA -->
+        <!-- ============================= -->
+
+        <section class="section-title monitoring-title">
+
+            <div>
+
+                <h2>Performance Overview</h2>
+
+                <span>
+                    Current system performance
+                </span>
+
+            </div>
+
+            <span class="live">
+                ● LIVE
+            </span>
+
+        </section>
+
+
+
+        <section class="monitor-grid">
+
+
+            <!-- CPU MONITOR -->
+
+            <div class="monitor-panel">
+
+                <h3>CPU Performance</h3>
+
+                <div class="big-value">
+
+                    {{ cpu_usage }}%
+
+                </div>
+
+                <p>
+                    Current processor utilization
+                </p>
+
+
+                <div class="chart">
+
+                    <div class="chart-line line-one"></div>
+                    <div class="chart-line line-two"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEMORY MONITOR -->
+
+            <div class="monitor-panel">
+
+                <h3>Memory Performance</h3>
+
+                <div class="big-value">
+
+                    {{ memory_usage }}%
+
+                </div>
+
+                <p>
+                    Current RAM utilization
+                </p>
+
+
+                <div class="chart">
+
+                    <div class="memory-chart"></div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- FOOTER -->
+        <!-- ============================= -->
+
+        <footer>
+
+            <span>
+                ServerEye © 2026
+            </span>
+
+            <span>
+                Secure • Reliable • Real-Time Monitoring
+            </span>
+
+        </footer>
+
+
+    </main>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

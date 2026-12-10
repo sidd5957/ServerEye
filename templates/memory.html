@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ServerEye | Memory Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}"
+                 alt="ServerEye Logo">
+
+            <div>
+
+                <h1>ServerEye</h1>
+
+                <p>Server Monitoring</p>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/dashboard">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/cpu">
+                <span>⚡</span>
+                CPU
+            </a>
+
+            <a href="/memory" class="active">
+                <span>🧠</span>
+                Memory
+            </a>
+
+            <a href="/disk">
+                <span>💾</span>
+                Disk
+            </a>
+
+            <a href="/network">
+                <span>🌐</span>
+                Network
+            </a>
+              <a href="/alerts">
+    🚨 Alerts
+</a>
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>Memory Monitoring</h2>
+
+                <p>
+                    Detailed RAM usage and memory information
+                </p>
+
+            </div>
+
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+        </header>
+
+
+
+        <!-- MEMORY SUMMARY -->
+
+        <section class="cards">
+
+
+            <!-- MEMORY USAGE -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>MEMORY USAGE</p>
+
+                        <h3>{{ memory_usage }}%</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        🧠
+                    </div>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         data-width="{{ memory_usage }}">
+                    </div>
+
+                </div>
+
+
+                <span class="card-status">
+                    Current RAM Usage
+                </span>
+
+            </div>
+
+
+
+            <!-- TOTAL MEMORY -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>TOTAL RAM</p>
+
+                        <h3>{{ total_memory }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        💾
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    GB Installed
+                </span>
+
+            </div>
+
+
+
+            <!-- USED MEMORY -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>USED RAM</p>
+
+                        <h3>{{ used_memory }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        📊
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    GB Currently Used
+                </span>
+
+            </div>
+
+
+
+            <!-- AVAILABLE MEMORY -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>AVAILABLE RAM</p>
+
+                        <h3>{{ available_memory }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        ✓
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    GB Available
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MEMORY INFORMATION -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>Memory Information</h2>
+
+                <span>
+                    Current system RAM statistics
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="information-grid">
+
+
+            <!-- MEMORY USAGE -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Memory Usage</h3>
+
+                    <span>RAM</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Usage</span>
+
+                    <strong>
+                        {{ memory_usage }}%
+                    </strong>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         data-width="{{ memory_usage }}">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEMORY CAPACITY -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Memory Capacity</h3>
+
+                    <span>SYSTEM</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Total RAM</span>
+
+                    <strong>
+                        {{ total_memory }} GB
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Used RAM</span>
+
+                    <strong>
+                        {{ used_memory }} GB
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- AVAILABLE MEMORY -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Available Memory</h3>
+
+                    <span>STATUS</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Available</span>
+
+                    <strong>
+                        {{ available_memory }} GB
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Status</span>
+
+                    <strong class="online">
+                        ● Active
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MEMORY DETAILS -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>RAM Details</h2>
+
+                <span>
+                    System memory overview
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="info-row">
+
+                <span>Total Memory</span>
+
+                <strong>
+                    {{ total_memory }} GB
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>Used Memory</span>
+
+                <strong>
+                    {{ used_memory }} GB
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>Available Memory</span>
+
+                <strong>
+                    {{ available_memory }} GB
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>Memory Usage</span>
+
+                <strong>
+                    {{ memory_usage }}%
+                </strong>
+
+            </div>
+
+        </section>
+
+<!-- MEMORY RECOMMENDED ACTION -->
+
+<section class="section-title">
+
+    <div>
+        <h2>Recommended Action</h2>
+        <span>System-generated memory recommendation</span>
+    </div>
+
+</section>
+
+<section class="panel recommendation-panel">
+
+    <div class="panel-header">
+
+        <h3>Memory Recommendation</h3>
+
+        <span>{{ memory_status }}</span>
+
+    </div>
+
+    <div class="info-row">
+
+        <span>Status</span>
+
+        <strong>
+            {{ memory_status }}
+        </strong>
+
+    </div>
+
+    <div class="recommendation-text">
+
+        <p>
+            {{ memory_message }}
+        </p>
+
+        <p>
+            <strong>Recommended Action:</strong>
+            {{ memory_action }}
+        </p>
+
+    </div>
+
+</section>
+<a href="/troubleshooting/memory" class="action-button">
+    View RAM Troubleshooting
+</a>
+
+        <!-- BACK TO DASHBOARD -->
+
+        <div style="margin-top: 25px;">
+
+            <a href="/dashboard"
+               style="color: #20e879; text-decoration: none;">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>
+                ServerEye © 2026
+            </span>
+
+            <span>
+                Secure • Reliable • Real-Time Monitoring
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

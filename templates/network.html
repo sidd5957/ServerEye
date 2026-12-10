@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ServerEye | Network Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}"
+                 alt="ServerEye Logo">
+
+            <div>
+                <h1>ServerEye</h1>
+                <p>Server Monitoring</p>
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="/dashboard">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/cpu">
+                <span>⚡</span>
+                CPU
+            </a>
+
+            <a href="/memory">
+                <span>🧠</span>
+                Memory
+            </a>
+
+            <a href="/disk">
+                <span>💾</span>
+                Disk
+            </a>
+
+            <a href="/network" class="active">
+                <span>🌐</span>
+                Network
+            </a>
+
+            <a href="/alerts">
+                🚨 Alerts
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="/">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>Network Monitoring</h2>
+
+                <p>
+                    Detailed network activity and statistics
+                </p>
+
+            </div>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+        </header>
+
+
+        <!-- NETWORK SUMMARY -->
+
+        <section class="cards">
+
+            <!-- DATA SENT -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+                        <p>DATA SENT</p>
+                        <h3>{{ bytes_sent }}</h3>
+                    </div>
+
+                    <div class="card-icon">
+                        ↑
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    MB Sent
+                </span>
+
+            </div>
+
+
+            <!-- DATA RECEIVED -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+                        <p>DATA RECEIVED</p>
+                        <h3>{{ bytes_received }}</h3>
+                    </div>
+
+                    <div class="card-icon">
+                        ↓
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    MB Received
+                </span>
+
+            </div>
+
+
+            <!-- NETWORK STATUS -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+                        <p>NETWORK STATUS</p>
+                        <h3>Active</h3>
+                    </div>
+
+                    <div class="card-icon">
+                        🌐
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    Network Interface Available
+                </span>
+
+            </div>
+
+
+            <!-- CONNECTION -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+                        <p>MONITORING</p>
+                        <h3>Live</h3>
+                    </div>
+
+                    <div class="card-icon">
+                        ●
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    Network Statistics
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- NETWORK INFORMATION -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>Network Information</h2>
+
+                <span>
+                    Current network statistics
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="information-grid">
+
+            <!-- DATA SENT -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Data Sent</h3>
+                    <span>UPLOAD</span>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Total Data Sent</span>
+
+                    <strong>
+                        {{ bytes_sent }} MB
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- DATA RECEIVED -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Data Received</h3>
+                    <span>DOWNLOAD</span>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Total Data Received</span>
+
+                    <strong>
+                        {{ bytes_received }} MB
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- NETWORK STATUS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Network Status</h3>
+                    <span>STATUS</span>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Connection</span>
+
+                    <strong class="online">
+                        ● Active
+                    </strong>
+
+                </div>
+
+                <div class="info-row">
+
+                    <span>Monitoring</span>
+
+                    <strong class="online">
+                        ● Enabled
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAFFIC DETAILS -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>Network Traffic</h2>
+
+                <span>
+                    Data transfer overview
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="info-row">
+
+                <span>
+                    Total Data Sent
+                </span>
+
+                <strong>
+                    {{ bytes_sent }} MB
+                </strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>
+                    Total Data Received
+                </span>
+
+                <strong>
+                    {{ bytes_received }} MB
+                </strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>
+                    Network Status
+                </span>
+
+                <strong class="online">
+                    ● Active
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- BACK TO DASHBOARD -->
+
+        <div style="margin-top: 25px;">
+
+            <a href="/dashboard"
+               style="color: #20e879; text-decoration: none;">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>
+                ServerEye © 2026
+            </span>
+
+            <span>
+                Secure • Reliable • Real-Time Monitoring
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

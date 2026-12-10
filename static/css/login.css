@@ -1,0 +1,741 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    min-height: 100vh;
+    background: #080b09;
+}
+
+
+/* FULL PAGE ANIMATED BACKGROUND */
+
+.page {
+    min-height: 100vh;
+    padding: 35px 7%;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(20, 100, 50, 0.35),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(30, 120, 60, 0.25),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(10, 60, 30, 0.18),
+            transparent 40%
+        ),
+        #080b09;
+
+    background-size:
+        200% 200%,
+        180% 180%,
+        160% 160%,
+        100% 100%;
+
+    animation: backgroundSlide 12s ease-in-out infinite alternate;
+}
+
+
+/* MOVING BACKGROUND */
+
+@keyframes backgroundSlide {
+
+    0% {
+        background-position:
+            0% 20%,
+            100% 80%,
+            50% 50%,
+            0% 0%;
+    }
+
+    25% {
+        background-position:
+            40% 0%,
+            70% 30%,
+            20% 70%,
+            0% 0%;
+    }
+
+    50% {
+        background-position:
+            100% 40%,
+            20% 100%,
+            80% 20%,
+            0% 0%;
+    }
+
+    75% {
+        background-position:
+            60% 100%,
+            0% 40%,
+            40% 80%,
+            0% 0%;
+    }
+
+    100% {
+        background-position:
+            0% 60%,
+            100% 20%,
+            60% 40%,
+            0% 0%;
+    }
+}
+
+
+.header {
+
+    width: 100%;
+
+    margin-bottom: 60px;
+
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+
+.logo {
+
+    width: 65px;
+
+    height: 65px;
+
+    object-fit: contain;
+
+    mix-blend-mode: screen;
+
+}
+
+
+
+.brand-text h1 {
+
+    font-size: 34px;
+
+    color: #39ff88;
+
+    letter-spacing: 1px;
+
+}
+
+
+.brand-text p {
+
+    margin-top: 5px;
+
+    color: #8f9992;
+
+    font-size: 14px;
+
+}
+
+
+
+.main-content {
+
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1.3fr 0.7fr;
+
+    gap: 100px;
+
+    align-items: center;
+
+}
+
+
+
+.information {
+
+    max-width: 700px;
+
+}
+
+
+.small-title {
+
+    color: #39ff88;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.information h2 {
+
+    font-size: 50px;
+
+    line-height: 1.15;
+
+    margin-bottom: 20px;
+
+}
+
+
+.information h2 span {
+
+    color: #39ff88;
+
+}
+
+
+.description {
+
+    color: #9da79f;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    max-width: 650px;
+
+    margin-bottom: 35px;
+
+}
+
+
+
+
+.features {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+}
+
+
+.feature {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 13px;
+
+    padding: 17px;
+
+    background: rgba(17, 23, 19, 0.65);
+
+    border: 1px solid #1b3022;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+
+}
+
+
+.feature:hover {
+
+    border-color: #39ff88;
+
+    transform: translateY(-3px);
+
+}
+
+
+.feature-icon {
+
+    font-size: 23px;
+
+}
+
+
+.feature h3 {
+
+    color: #dfffea;
+
+    font-size: 15px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.feature p {
+
+    color: #7f8b83;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+
+
+.system-info {
+
+    display: flex;
+
+    gap: 50px;
+
+    margin-top: 35px;
+
+}
+
+
+.system-info div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.system-info strong {
+
+    color: #39ff88;
+
+    font-size: 18px;
+
+}
+
+
+.system-info span {
+
+    color: #7f8982;
+
+    font-size: 12px;
+
+}
+
+
+
+
+.login-area {
+
+    display: flex;
+
+    justify-content: center;
+
+}
+
+
+
+.login-box {
+
+    width: 390px;
+
+    padding: 38px;
+
+    background: rgba(17, 23, 19, 0.85);
+
+    border: 1px solid #25452f;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 40px rgba(57, 255, 136, 0.08);
+
+}
+
+
+
+
+.login-heading {
+
+    margin-bottom: 30px;
+
+}
+
+
+.login-heading p {
+
+    color: #39ff88;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.login-heading h2 {
+
+    font-size: 25px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.login-heading span {
+
+    color: #7f8982;
+
+    font-size: 13px;
+
+}
+
+
+
+
+form label {
+
+    display: block;
+
+    color: #c9d1cb;
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+
+}
+
+
+form input[type="text"],
+form input[type="password"] {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-bottom: 20px;
+
+    background: #090d0a;
+
+    border: 1px solid #293d30;
+
+    border-radius: 8px;
+
+    color: white;
+
+    outline: none;
+
+    font-size: 14px;
+
+}
+
+
+form input:focus {
+
+    border-color: #39ff88;
+
+    box-shadow:
+        0 0 10px rgba(57, 255, 136, 0.12);
+
+}
+
+
+
+.login-options {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    font-size: 12px;
+
+}
+
+
+.remember {
+
+    margin: 0;
+
+    color: #8d978f;
+
+}
+
+
+.remember input {
+
+    width: auto;
+
+    margin-right: 5px;
+
+}
+
+
+.login-options a {
+
+    color: #39ff88;
+
+    text-decoration: none;
+
+}
+
+
+.login-options a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+
+
+button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #25d96b;
+
+    color: #061008;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+button:hover {
+
+    background: #39ff88;
+
+    box-shadow:
+        0 0 20px rgba(57, 255, 136, 0.3);
+
+}
+
+
+
+.security {
+
+    text-align: center;
+
+    color: #667169;
+
+    font-size: 11px;
+
+    margin-top: 22px;
+
+}
+
+
+
+footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    max-width: 1250px;
+
+    margin: 60px auto 0;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #18251c;
+
+    color: #5f6962;
+
+    font-size: 11px;
+
+}
+
+
+
+@media (max-width: 1000px) {
+
+    .main-content {
+
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+    }
+
+
+    .information {
+
+        max-width: 100%;
+
+    }
+
+
+    .login-area {
+
+        justify-content: flex-start;
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .page {
+
+        padding: 25px 20px;
+
+    }
+
+
+    .header {
+
+        margin-bottom: 40px;
+
+    }
+
+
+    .information h2 {
+
+        font-size: 36px;
+
+    }
+
+
+    .features {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .system-info {
+
+        gap: 25px;
+
+    }
+
+
+    .login-box {
+
+        width: 100%;
+
+        padding: 30px;
+
+    }
+
+
+    footer {
+
+        flex-direction: column;
+
+        gap: 8px;
+
+    }
+
+}
+/* =========================================
+   CREATE ACCOUNT
+========================================= */
+
+.create-account {
+
+    text-align: center;
+
+    margin-top: 22px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #18251c;
+
+}
+
+
+.create-account p {
+
+    color: #7f8982;
+
+    font-size: 12px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.create-account a {
+
+    display: inline-block;
+
+    padding: 9px 20px;
+
+    border: 1px solid #39ff88;
+
+    border-radius: 7px;
+
+    color: #39ff88;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+
+}
+
+
+.create-account a:hover {
+
+    background: #39ff88;
+
+    color: #061008;
+
+    box-shadow:
+        0 0 15px rgba(57, 255, 136, 0.25);
+
+}
+/* =========================
+   LOGIN ERROR MESSAGE
+========================= */
+
+.error-message {
+    background: rgba(120, 20, 20, 0.25);
+    border: 1px solid #6b2929;
+    color: #ff7777;
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    text-align: center;
+}

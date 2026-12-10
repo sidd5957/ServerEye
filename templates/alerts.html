@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ServerEye | Alerts</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}"
+                 alt="ServerEye Logo">
+
+            <div>
+
+                <h1>ServerEye</h1>
+
+                <p>Server Monitoring</p>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/dashboard">
+
+                <span>▦</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="/cpu">
+
+                <span>⚡</span>
+
+                CPU
+
+            </a>
+
+
+            <a href="/memory">
+
+                <span>🧠</span>
+
+                Memory
+
+            </a>
+
+
+            <a href="/disk">
+
+                <span>💾</span>
+
+                Disk
+
+            </a>
+
+
+            <a href="/network">
+
+                <span>🌐</span>
+
+                Network
+
+            </a>
+
+
+            <a href="/alerts" class="active">
+
+                <span>🚨</span>
+
+                Alerts
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/">
+
+                ↪ Logout
+
+            </a>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>Alert History</h2>
+
+                <p>
+                    Monitor important server performance events
+                </p>
+
+            </div>
+
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ALERT SUMMARY -->
+
+        <section class="cards">
+
+
+            <!-- TOTAL ALERTS -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>TOTAL ALERTS</p>
+
+                        <h3>{{ alerts|length }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+
+                        🚨
+
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+
+                    Recent system alerts
+
+                </span>
+
+            </div>
+
+
+
+            <!-- WARNING -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>WARNING</p>
+
+                        <h3>
+                            {{ alerts|selectattr("severity", "equalto", "Warning")|list|length }}
+                        </h3>
+
+                    </div>
+
+                    <div class="card-icon">
+
+                        ⚠️
+
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+
+                    Performance warnings
+
+                </span>
+
+            </div>
+
+
+
+            <!-- CRITICAL -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>CRITICAL</p>
+
+                        <h3>
+                            {{ alerts|selectattr("severity", "equalto", "Critical")|list|length }}
+                        </h3>
+
+                    </div>
+
+                    <div class="card-icon">
+
+                        🔴
+
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+
+                    Critical system events
+
+                </span>
+
+            </div>
+
+
+
+            <!-- SYSTEM STATUS -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>SYSTEM STATUS</p>
+
+                        <h3>Online</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+
+                        ✓
+
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+
+                    Server monitoring active
+
+                </span>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ALERT INFORMATION -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>Recent Alerts</h2>
+
+                <span>
+                    Latest server performance events
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ALERT LIST -->
+
+        {% if alerts %}
+
+
+            {% for alert in alerts %}
+
+
+                <div class="panel"
+                     style="margin-bottom: 15px;">
+
+
+                    <div class="panel-header">
+
+                        <h3>
+
+                            {% if alert.alert_type == "CPU" %}
+
+                                ⚡ CPU Alert
+
+                            {% elif alert.alert_type == "Memory" %}
+
+                                🧠 Memory Alert
+
+                            {% elif alert.alert_type == "Disk" %}
+
+                                💾 Disk Alert
+
+                            {% else %}
+
+                                🚨 System Alert
+
+                            {% endif %}
+
+                        </h3>
+
+
+                        <span>
+
+                            {{ alert.created_at }}
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="info-row">
+
+                        <span>
+                            Message
+                        </span>
+
+                        <strong>
+                            {{ alert.message }}
+                        </strong>
+
+                    </div>
+
+
+
+                    <div class="info-row">
+
+                        <span>
+                            Severity
+                        </span>
+
+
+                        {% if alert.severity == "Critical" %}
+
+                            <strong style="color: #ff4d4d;">
+                                🔴 Critical
+                            </strong>
+
+
+                        {% elif alert.severity == "Warning" %}
+
+                            <strong style="color: #ffd43b;">
+                                🟡 Warning
+                            </strong>
+
+
+                        {% else %}
+
+                            <strong class="online">
+                                🟢 Healthy
+                            </strong>
+
+                        {% endif %}
+
+                    </div>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <!-- NO ALERTS -->
+
+            <div class="panel">
+
+
+                <div class="panel-header">
+
+                    <h3>
+                        System Status
+                    </h3>
+
+                    <span>
+                        NORMAL
+                    </span>
+
+                </div>
+
+
+                <div style="text-align: center; padding: 35px;">
+
+                    <div style="font-size: 45px;">
+                        🟢
+                    </div>
+
+                    <h3 style="margin-top: 15px;">
+                        No Alerts Detected
+                    </h3>
+
+                    <p style="margin-top: 10px; color: #78958a;">
+                        Your system is currently operating normally.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+
+        <!-- INFORMATION -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>Alert Monitoring</h2>
+
+                <span>
+                    ServerEye automatically checks system resources
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="information-grid">
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>CPU Monitoring</h3>
+
+                    <span>THRESHOLD</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>
+                        Warning Level
+                    </span>
+
+                    <strong>
+                        70%
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>
+                        Critical Level
+                    </span>
+
+                    <strong>
+                        85%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Memory Monitoring</h3>
+
+                    <span>THRESHOLD</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>
+                        Warning Level
+                    </span>
+
+                    <strong>
+                        70%
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>
+                        Critical Level
+                    </span>
+
+                    <strong>
+                        85%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Disk Monitoring</h3>
+
+                    <span>THRESHOLD</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>
+                        Warning Level
+                    </span>
+
+                    <strong>
+                        75%
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>
+                        Critical Level
+                    </span>
+
+                    <strong>
+                        90%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- BACK TO DASHBOARD -->
+
+        <div style="margin-top: 25px;">
+
+            <a href="/dashboard"
+               style="color: #20e879; text-decoration: none;">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>
+                ServerEye © 2026
+            </span>
+
+            <span>
+                Secure • Reliable • Real-Time Monitoring
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+</body>
+
+</html>

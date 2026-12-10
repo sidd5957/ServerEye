@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ServerEye | RAM Troubleshooting</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}"
+                 alt="ServerEye Logo">
+
+            <div>
+                <h1>ServerEye</h1>
+                <p>Server Monitoring</p>
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="/dashboard">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/cpu">
+                <span>⚡</span>
+                CPU
+            </a>
+
+            <a href="/memory">
+                <span>🧠</span>
+                Memory
+            </a>
+
+            <a href="/disk">
+                <span>💾</span>
+                Disk
+            </a>
+
+            <a href="/network">
+                <span>🌐</span>
+                Network
+            </a>
+
+            <a href="/alerts">
+                🚨 Alerts
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="/">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>RAM Troubleshooting</h2>
+
+                <p>
+                    Recommended actions for memory performance
+                </p>
+
+            </div>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+        </header>
+
+
+        <!-- MEMORY STATUS -->
+
+        <section class="section-title">
+
+            <h2>Memory Status</h2>
+
+            <span>Current RAM condition</span>
+
+        </section>
+
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h3>Current Memory Usage</h3>
+
+                <span>{{ memory_status }}</span>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Memory Usage</span>
+
+                <strong>
+                    {{ memory_usage }}%
+                </strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Total Memory</span>
+
+                <strong>
+                    {{ total_memory }} GB
+                </strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Used Memory</span>
+
+                <strong>
+                    {{ used_memory }} GB
+                </strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Available Memory</span>
+
+                <strong>
+                    {{ available_memory }} GB
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECOMMENDATIONS -->
+
+        <section class="section-title">
+
+            <h2>Recommended Actions</h2>
+
+            <span>Follow these steps to troubleshoot RAM usage</span>
+
+        </section>
+
+
+        {% if memory_status == "Critical" %}
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h3>⚠ RAM Critical</h3>
+
+                <span>Immediate attention recommended</span>
+
+            </div>
+
+            <div class="recommendation-text">
+
+                <p>
+                    Memory usage is very high. Check the following:
+                </p>
+
+                <ul>
+
+                    <li>
+                        Close unused applications.
+                    </li>
+
+                    <li>
+                        Check memory-heavy processes.
+                    </li>
+
+                    <li>
+                        Reduce unnecessary startup applications.
+                    </li>
+
+                    <li>
+                        Monitor memory usage after closing applications.
+                    </li>
+
+                    <li>
+                        Restart the system if memory remains critically high.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        {% elif memory_status == "Warning" %}
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h3>⚠ RAM Warning</h3>
+
+                <span>Monitor memory usage</span>
+
+            </div>
+
+            <div class="recommendation-text">
+
+                <p>
+                    Memory usage is higher than normal.
+                    Follow these suggestions:
+                </p>
+
+                <ul>
+
+                    <li>
+                        Close applications that are not required.
+                    </li>
+
+                    <li>
+                        Check applications consuming large amounts of memory.
+                    </li>
+
+                    <li>
+                        Reduce unnecessary background applications.
+                    </li>
+
+                    <li>
+                        Monitor RAM usage for some time.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h3>✓ RAM Healthy</h3>
+
+                <span>Normal operation</span>
+
+            </div>
+
+            <div class="recommendation-text">
+
+                <p>
+                    Memory usage is within the normal range.
+                </p>
+
+                <p>
+                    No troubleshooting action is required.
+                    Continue monitoring RAM.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- BACK BUTTON -->
+
+        <div style="margin-top: 25px;">
+
+            <a href="/memory" class="action-button">
+                ← Back to Memory Monitoring
+            </a>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>
+                ServerEye © 2026
+            </span>
+
+            <span>
+                Secure • Reliable • Real-Time Monitoring
+            </span>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

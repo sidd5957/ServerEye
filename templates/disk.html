@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ServerEye | Disk Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}"
+                 alt="ServerEye Logo">
+
+            <div>
+
+                <h1>ServerEye</h1>
+
+                <p>Server Monitoring</p>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/dashboard">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/cpu">
+                <span>⚡</span>
+                CPU
+            </a>
+
+            <a href="/memory">
+                <span>🧠</span>
+                Memory
+            </a>
+
+            <a href="/disk" class="active">
+                <span>💾</span>
+                Disk
+            </a>
+
+            <a href="/network">
+                <span>🌐</span>
+                Network
+            </a>
+              <a href="/alerts">
+    🚨 Alerts
+</a>
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>Disk Monitoring</h2>
+
+                <p>
+                    Detailed storage usage and disk information
+                </p>
+
+            </div>
+
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+        </header>
+
+
+
+        <!-- DISK SUMMARY -->
+
+        <section class="cards">
+
+
+            <!-- DISK USAGE -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>DISK USAGE</p>
+
+                        <h3>{{ disk_usage }}%</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        💾
+                    </div>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         data-width="{{ disk_usage }}">
+                    </div>
+
+                </div>
+
+
+                <span class="card-status">
+                    Current Storage Usage
+                </span>
+
+            </div>
+
+
+
+            <!-- TOTAL DISK -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>TOTAL STORAGE</p>
+
+                        <h3>{{ total_disk }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        💽
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    GB Total Space
+                </span>
+
+            </div>
+
+
+
+            <!-- USED DISK -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>USED STORAGE</p>
+
+                        <h3>{{ used_disk }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        📊
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    GB Currently Used
+                </span>
+
+            </div>
+
+
+
+            <!-- FREE DISK -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>FREE STORAGE</p>
+
+                        <h3>{{ free_disk }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        ✓
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    GB Available
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- DISK INFORMATION -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>Storage Information</h2>
+
+                <span>
+                    Current disk statistics
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="information-grid">
+
+
+            <!-- DISK USAGE -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Disk Usage</h3>
+
+                    <span>STORAGE</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Usage</span>
+
+                    <strong>
+                        {{ disk_usage }}%
+                    </strong>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         data-width="{{ disk_usage }}">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- STORAGE CAPACITY -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Storage Capacity</h3>
+
+                    <span>SYSTEM</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Total Storage</span>
+
+                    <strong>
+                        {{ total_disk }} GB
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Used Storage</span>
+
+                    <strong>
+                        {{ used_disk }} GB
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FREE STORAGE -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Available Storage</h3>
+
+                    <span>STATUS</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Free Space</span>
+
+                    <strong>
+                        {{ free_disk }} GB
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Status</span>
+
+                    <strong class="online">
+                        ● Active
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- STORAGE DETAILS -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>Disk Details</h2>
+
+                <span>
+                    Storage overview
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="info-row">
+
+                <span>Total Disk Space</span>
+
+                <strong>
+                    {{ total_disk }} GB
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>Used Disk Space</span>
+
+                <strong>
+                    {{ used_disk }} GB
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>Free Disk Space</span>
+
+                <strong>
+                    {{ free_disk }} GB
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>Disk Usage</span>
+
+                <strong>
+                    {{ disk_usage }}%
+                </strong>
+
+            </div>
+
+        </section>
+
+<!-- DISK RECOMMENDED ACTION -->
+
+<section class="section-title">
+
+    <div>
+        <h2>Recommended Action</h2>
+        <span>System-generated disk recommendation</span>
+    </div>
+
+</section>
+
+<section class="panel recommendation-panel">
+
+    <div class="panel-header">
+
+        <h3>Disk Recommendation</h3>
+
+        <span>{{ disk_status }}</span>
+
+    </div>
+
+    <div class="info-row">
+
+        <span>Status</span>
+
+        <strong>
+            {{ disk_status }}
+        </strong>
+
+    </div>
+
+    <div class="recommendation-text">
+
+        <p>
+            {{ disk_message }}
+        </p>
+
+        <p>
+            <strong>Recommended Action:</strong>
+            {{ disk_action }}
+        </p>
+
+    </div>
+
+</section>
+<div style="margin-top:20px;">
+
+    <a href="/troubleshooting/disk" class="action-button">
+        View Disk Troubleshooting
+    </a>
+
+</div>
+        <!-- BACK TO DASHBOARD -->
+
+        <div style="margin-top: 25px;">
+
+            <a href="/dashboard"
+               style="color: #20e879; text-decoration: none;">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>
+                ServerEye © 2026
+            </span>
+
+            <span>
+                Secure • Reliable • Real-Time Monitoring
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

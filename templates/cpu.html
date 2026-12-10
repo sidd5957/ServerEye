@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ServerEye | CPU Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}"
+                 alt="ServerEye Logo">
+
+            <div>
+
+                <h1>ServerEye</h1>
+
+                <p>Server Monitoring</p>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/dashboard">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/cpu" class="active">
+                <span>⚡</span>
+                CPU
+            </a>
+
+            <a href="/memory">
+                <span>🧠</span>
+                Memory
+            </a>
+
+            <a href="/disk">
+                <span>💾</span>
+                Disk
+            </a>
+
+            <a href="/network">
+                <span>🌐</span>
+                Network
+            </a>
+          <a href="/alerts">
+    🚨 Alerts
+</a>
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="/">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h2>CPU Monitoring</h2>
+
+                <p>
+                    Detailed processor information
+                </p>
+
+            </div>
+
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+        </header>
+
+
+
+        <!-- CPU SUMMARY -->
+
+        <section class="cards">
+
+
+            <!-- CPU USAGE -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>CPU USAGE</p>
+
+                        <h3>{{ cpu_usage }}%</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        ⚡
+                    </div>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         data-width="{{ cpu_usage }}">
+                    </div>
+
+                </div>
+
+
+                <span class="card-status">
+                    Current Processor Usage
+                </span>
+
+            </div>
+
+
+
+            <!-- PHYSICAL CORES -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>PHYSICAL CORES</p>
+
+                        <h3>{{ physical_cores }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        ◉
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    Physical CPU Cores
+                </span>
+
+            </div>
+
+
+
+            <!-- LOGICAL CORES -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>LOGICAL CORES</p>
+
+                        <h3>{{ logical_cores }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        ◈
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    Logical CPU Cores
+                </span>
+
+            </div>
+
+
+
+            <!-- FREQUENCY -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <div>
+
+                        <p>CPU FREQUENCY</p>
+
+                        <h3>{{ current_frequency }}</h3>
+
+                    </div>
+
+                    <div class="card-icon">
+                        ⏱
+                    </div>
+
+                </div>
+
+                <span class="card-status">
+                    MHz
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CPU INFORMATION -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>Processor Information</h2>
+
+                <span>
+                    Current CPU statistics
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="information-grid">
+
+
+            <!-- CURRENT FREQUENCY -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Current Frequency</h3>
+
+                    <span>CPU</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Current Speed</span>
+
+                    <strong>
+                        {{ current_frequency }} MHz
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Maximum Speed</span>
+
+                    <strong>
+                        {{ max_frequency }} MHz
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CPU CORES -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>CPU Cores</h3>
+
+                    <span>PROCESSOR</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Physical Cores</span>
+
+                    <strong>
+                        {{ physical_cores }}
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Logical Cores</span>
+
+                    <strong>
+                        {{ logical_cores }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CPU STATUS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>CPU Status</h3>
+
+                    <span>LIVE</span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Current Usage</span>
+
+                    <strong>
+                        {{ cpu_usage }}%
+                    </strong>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Status</span>
+
+                    <strong class="online">
+                        ● Active
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- INDIVIDUAL CORES -->
+
+        <section class="section-title">
+
+            <div>
+
+                <h2>Individual CPU Core Usage</h2>
+
+                <span>
+                    Usage of each logical processor
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="information-grid">
+
+
+            {% for usage in core_usage %}
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Logical CPU {{ loop.index }}</h3>
+
+                    <span>
+                        {{ usage }}%
+                    </span>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         data-width="{{ usage }}">
+                    </div>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span>Logical Core Usage</span>
+
+                    <strong>
+                        {{ usage }}%
+                    </strong>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+        </section>
+
+<!-- CPU RECOMMENDED ACTION -->
+
+<section class="section-title">
+
+    <div>
+        <h2>Recommended Action</h2>
+        <span>System-generated CPU recommendation</span>
+    </div>
+
+</section>
+
+
+<section class="panel recommendation-panel">
+
+    <div class="panel-header">
+
+        <h3>CPU Recommendation</h3>
+
+        <span>{{ cpu_status }}</span>
+
+    </div>
+
+
+    <div class="info-row">
+
+        <span>Status</span>
+
+        <strong>
+            {{ cpu_status }}
+        </strong>
+
+    </div>
+
+
+    <div class="recommendation-text">
+
+    <p>{{ cpu_message }}</p>
+
+    <p>
+        <strong>Recommended Action:</strong>
+        {{ cpu_action }}
+    </p>
+
+    <div style="margin-top:20px;">
+
+        <a href="/troubleshooting/cpu" class="action-button">
+            View CPU Troubleshooting
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+</section>
+
+        <!-- BACK TO DASHBOARD -->
+
+        <div style="margin-top: 25px;">
+
+            <a href="/dashboard"
+               style="color: #20e879; text-decoration: none;">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>
+                ServerEye © 2026
+            </span>
+
+            <span>
+                Secure • Reliable • Real-Time Monitoring
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

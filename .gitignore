@@ -1,0 +1,23 @@
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Database backups
+*.sql
+
+# Local development files
+.vscode/
+*.log
+# Local backup files
+app_backup.py

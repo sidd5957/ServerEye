@@ -1,0 +1,466 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: white;
+
+    min-height: 100vh;
+
+    background: #080b09;
+
+}
+
+
+/* =========================================
+   FULL PAGE
+========================================= */
+
+.page {
+
+    min-height: 100vh;
+
+    padding: 30px 7%;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(20, 100, 50, 0.35),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(30, 120, 60, 0.25),
+            transparent 30%
+        ),
+
+        #080b09;
+
+    background-size:
+        200% 200%,
+        180% 180%,
+        100% 100%;
+
+    animation: backgroundSlide 12s ease-in-out infinite alternate;
+
+}
+
+
+/* =========================================
+   ANIMATED BACKGROUND
+========================================= */
+
+@keyframes backgroundSlide {
+
+    0% {
+
+        background-position:
+            0% 20%,
+            100% 80%,
+            0% 0%;
+
+    }
+
+    50% {
+
+        background-position:
+            100% 40%,
+            20% 100%,
+            0% 0%;
+
+    }
+
+    100% {
+
+        background-position:
+            0% 60%,
+            100% 20%,
+            0% 0%;
+
+    }
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+
+    margin-bottom: 20px;
+
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+
+.logo {
+
+    width: 65px;
+
+    height: 65px;
+
+    object-fit: contain;
+
+    mix-blend-mode: screen;
+
+}
+
+
+.brand-text h1 {
+
+    font-size: 34px;
+
+    color: #39ff88;
+
+    letter-spacing: 1px;
+
+}
+
+
+.brand-text p {
+
+    margin-top: 5px;
+
+    color: #8f9992;
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   REGISTRATION AREA
+========================================= */
+
+.register-area {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-height: calc(100vh - 160px);
+
+}
+
+
+/* =========================================
+   REGISTER BOX
+========================================= */
+
+.register-box {
+
+    width: 430px;
+
+    padding: 35px 40px;
+
+    background: rgba(17, 23, 19, 0.90);
+
+    border: 1px solid #25452f;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 40px rgba(57, 255, 136, 0.08);
+
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.register-heading {
+
+    margin-bottom: 25px;
+
+}
+
+
+.register-heading p {
+
+    color: #39ff88;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.register-heading h2 {
+
+    font-size: 27px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.register-heading span {
+
+    color: #7f8982;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+form label {
+
+    display: block;
+
+    color: #c9d1cb;
+
+    font-size: 13px;
+
+    margin-bottom: 7px;
+
+}
+
+
+form input {
+
+    width: 100%;
+
+    padding: 13px;
+
+    margin-bottom: 16px;
+
+    background: #090d0a;
+
+    border: 1px solid #293d30;
+
+    border-radius: 8px;
+
+    color: white;
+
+    outline: none;
+
+    font-size: 14px;
+
+}
+
+
+form input:focus {
+
+    border-color: #39ff88;
+
+    box-shadow:
+        0 0 10px rgba(57, 255, 136, 0.12);
+
+}
+
+
+form input::placeholder {
+
+    color: #59635d;
+
+}
+
+
+/* =========================================
+   CREATE ACCOUNT BUTTON
+========================================= */
+
+button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #25d96b;
+
+    color: #061008;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+button:hover {
+
+    background: #39ff88;
+
+    box-shadow:
+        0 0 20px rgba(57, 255, 136, 0.30);
+
+}
+
+
+/* =========================================
+   LOGIN LINK
+========================================= */
+
+.login-link {
+
+    text-align: center;
+
+    margin-top: 23px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #18251c;
+
+}
+
+
+.login-link p {
+
+    color: #7f8982;
+
+    font-size: 12px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.login-link a {
+
+    color: #39ff88;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+}
+
+
+.login-link a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* =========================================
+   SECURITY
+========================================= */
+
+.security {
+
+    text-align: center;
+
+    color: #667169;
+
+    font-size: 11px;
+
+    margin-top: 20px;
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    max-width: 1250px;
+
+    margin: 20px auto 0;
+
+    color: #5f6962;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .page {
+
+        padding: 25px 20px;
+
+    }
+
+
+    .register-box {
+
+        width: 100%;
+
+        padding: 30px 25px;
+
+    }
+
+
+    .brand-text h1 {
+
+        font-size: 28px;
+
+    }
+
+
+    footer {
+
+        flex-direction: column;
+
+        gap: 8px;
+
+        text-align: center;
+
+    }
+
+}

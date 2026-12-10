@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ServerEye | Server Monitoring</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+
+    <!-- =========================
+         HEADER / BRAND
+    ========================== -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}"
+                 alt="ServerEye Logo"
+                 class="logo">
+
+            <div class="brand-text">
+
+                <h1>ServerEye</h1>
+
+                <p>Smart Server Monitoring System</p>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- =========================
+             WEBSITE INFORMATION
+        ========================== -->
+
+        <section class="information">
+
+            <p class="small-title">
+                SERVER MONITORING PLATFORM
+            </p>
+
+
+            <h2>
+                Monitor your server.
+                <span>Stay in control.</span>
+            </h2>
+
+
+            <p class="description">
+
+                ServerEye is a web-based server monitoring system
+                designed to monitor important system resources
+                and provide real-time information about server
+                performance.
+
+            </p>
+
+
+            <!-- =========================
+                 FEATURES
+            ========================== -->
+
+            <div class="features">
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">⚡</div>
+
+                    <div>
+
+                        <h3>CPU Monitoring</h3>
+
+                        <p>
+                            Monitor processor usage in real time.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">🧠</div>
+
+                    <div>
+
+                        <h3>Memory Monitoring</h3>
+
+                        <p>
+                            Track RAM usage and availability.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">💾</div>
+
+                    <div>
+
+                        <h3>Disk Monitoring</h3>
+
+                        <p>
+                            Check storage usage and disk status.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">🌐</div>
+
+                    <div>
+
+                        <h3>Network Monitoring</h3>
+
+                        <p>
+                            Monitor network activity and performance.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =========================
+                 SYSTEM INFORMATION
+            ========================== -->
+
+            <div class="system-info">
+
+
+                <div>
+
+                    <strong>24/7</strong>
+
+                    <span>Monitoring</span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>Real-Time</strong>
+
+                    <span>Performance</span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>Secure</strong>
+
+                    <span>Access</span>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================
+             LOGIN SECTION
+        ========================== -->
+
+        <section class="login-area">
+
+
+            <div class="login-box">
+
+
+                <!-- LOGIN HEADING -->
+
+                <div class="login-heading">
+
+                    <p>WELCOME BACK</p>
+
+                    <h2>Sign in to ServerEye</h2>
+
+                    <span>
+                        Access your server monitoring dashboard.
+                    </span>
+
+                </div>
+
+
+                <!-- =========================
+                     ERROR MESSAGE
+                ========================== -->
+
+                {% if message %}
+
+                <div class="error-message">
+
+                    ❌ {{ message }}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- =========================
+                     LOGIN FORM
+                ========================== -->
+
+                <form method="POST" action="/">
+
+
+                    <!-- USERNAME -->
+
+                    <label for="username">
+                        Username
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+
+
+                    <!-- PASSWORD -->
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+
+                    <!-- LOGIN OPTIONS -->
+
+                    <div class="login-options">
+
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                name="remember"
+                            >
+
+                            Remember me
+
+                        </label>
+
+
+                        <a href="#">
+                            Forgot Password?
+                        </a>
+
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button type="submit">
+                        Login
+                    </button>
+
+
+                    <!-- CREATE ACCOUNT -->
+
+                    <div class="create-account">
+
+                        <p>
+                            New to ServerEye?
+                        </p>
+
+
+                        <a href="/register">
+                            Create Account
+                        </a>
+
+                    </div>
+
+
+                </form>
+
+
+                <!-- SECURITY MESSAGE -->
+
+                <div class="security">
+
+                    🔒 Secure ServerEye Access
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+
+        <p>
+            ServerEye © 2026
+        </p>
+
+
+        <p>
+            Secure • Reliable • Real-Time Monitoring
+        </p>
+
+
+    </footer>
+
+
+</div>
+
+
+</body>
+
+</html>
